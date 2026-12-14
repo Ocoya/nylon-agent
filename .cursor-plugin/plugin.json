@@ -1,0 +1,30 @@
+{
+  "name": "nylon",
+  "displayName": "Nylon",
+  "version": "0.1.0",
+  "description": "Nylon for AI agents: publish, schedule and validate posts on Instagram, TikTok, LinkedIn, X, YouTube, Threads, Bluesky and every other major social network, retry what failed, connect accounts and answer the inbox, with one API key. Bundles the nylon skill and the hosted Nylon MCP server.",
+  "author": {
+    "name": "Nylon",
+    "email": "support@nylon.dev",
+    "url": "https://www.nylon.dev"
+  },
+  "homepage": "https://www.nylon.dev",
+  "repository": "https://github.com/Ocoya/nylon-agent",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "keywords": ["nylon","social-media","social-media-api","publishing","scheduling","instagram","tiktok","linkedin","x","mcp","ai-agent"],
+  "mcpServers": {
+    "nylon": {
+      "type": "http",
+      "url": "https://mcp.nylon.dev",
+      "headers": {
+        "Authorization": "Bearer ${env:NYLON_API_KEY}"
+      }
+    }
+  },
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://docs.nylon.dev/mcp/get-started",
+  "supportUrl": "https://www.nylon.dev",
+  "privacyPolicyUrl": "https://www.nylon.dev/legal/privacy",
+  "termsOfServiceUrl": "https://www.nylon.dev/legal/terms"
+}

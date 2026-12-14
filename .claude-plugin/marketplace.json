@@ -1,0 +1,18 @@
+{
+  "name": "nylon",
+  "owner": {
+    "name": "Nylon",
+    "email": "support@nylon.dev"
+  },
+  "metadata": {
+    "description": "Nylon's plugin for AI agents: one API key to publish and schedule posts on every social network."
+  },
+  "plugins": [
+    {
+      "name": "nylon",
+      "source": "./",
+      "description": "Nylon for AI agents: publish, schedule and validate posts on Instagram, TikTok, LinkedIn, X, YouTube, Threads, Bluesky and every other major social network, retry what failed, connect accounts and answer the inbox, with one API key. Bundles the nylon skill and the hosted Nylon MCP server.",
+      "category": "productivity"
+    }
+  ]
+}

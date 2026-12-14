@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "nylon": {
+      "type": "http",
+      "url": "https://mcp.nylon.dev",
+      "headers": {
+        "Authorization": "Bearer ${NYLON_API_KEY}"
+      }
+    }
+  }
+}
