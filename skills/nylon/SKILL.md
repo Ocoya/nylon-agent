@@ -6,7 +6,7 @@ homepage: https://www.nylon.dev
 
 # Nylon
 
-Nylon publishes to social accounts and reports what each network did with the post. A **profile** is one connected account (a LinkedIn page, an Instagram business account, an X handle). A **post** is one payload addressed to one or more profiles; it has one **target** per profile, and each target has its own `status`, network post id, permalink and `error`. Nylon knows each network's limits, threads long captions where the network supports threads, and compresses media that is too big.
+Nylon publishes to social accounts and reports what each network did with the post. A **profile** is one connected account (a LinkedIn page, an Instagram business account, an X handle). A **post** is one payload addressed to one or more profiles; it has one **target** per profile, and each target has its own `status`, network post id, permalink and `error`. Nylon knows each network's limits, threads long captions where the network supports threads.
 
 An API key belongs to one organization and reaches only its profiles.
 
@@ -29,7 +29,7 @@ If no Nylon tools (`list_profiles`, `create_post`, …) are available, tell the 
 5. **Read every target.** `create_post` publishes synchronously and returns a target per profile. A post can be `published`, `partially_published` or `failed`; report each network's result with its link or its `error.code` and `error.message`. Never say "posted" because the call returned.
 6. **Never post twice.** If a `create_post` call timed out or its answer was lost, `get_post` or `list_posts` first; resend only with the same `idempotency_key`, which returns the original post instead of publishing again. To fix a partly failed post use `retry_post`, which sends only the targets that failed. Never re-run `create_post` for it.
 7. **Per-network content goes in `networks`.** One base `text` and `media`, plus overrides keyed by network: `{"x": {"text": "short version"}, "instagram": {"post_type": "reel"}, "pinterest": {"board_id": "..."}}`. A Pinterest post needs a `board_id` from `list_profile_boards`. For an explicit thread use `thread` (one entry per part); `auto_thread` (on by default) splits an over-long caption on networks that thread.
-8. **Media.** Pass public URLs (or `{url, alt}`), in order. An image the user gave you as bytes goes in as a `data:` URI. A file behind a signed or expiring link, or one for a post scheduled later, should go through `upload_media` first so it still exists at send time.
+8. **Media.** Pass public URLs that Nylon can fetch (or `{url, alt}`), in order, and check `list_networks` for each network's media counts and sizes. A file behind a signed or expiring link may be gone by the time a scheduled post sends: ask the user for a lasting public link. If an `upload_media` tool is offered, it copies a file into Nylon's storage for exactly this; it is not offered unless media hosting is on for the account.
 9. **Scheduling.** `scheduled_at` is ISO 8601 with an offset (`2026-03-01T09:00:00Z`); convert the user's local time and say which time zone you used. `update_post` replaces content fields you send (text alone clears media you don't resend), so `get_post` first and send the whole content. `publish_now: true` sends a scheduled post immediately.
 10. **Connecting accounts needs a person.** `create_connection` returns a `connect_url`; give it to the user to open and approve. An agent cannot connect an account by itself, and tokens never go through the tools.
 11. **Inbox etiquette.** `list_messages` does not mark anything read; read the thread before replying, reply with `reply_to_conversation`, then `mark_read` once it is actually dealt with. In a group or channel a reply is visible to everyone.
@@ -39,7 +39,7 @@ If no Nylon tools (`list_profiles`, `create_post`, …) are available, tell the 
 
 **Post now:** `list_profiles` → `list_networks` for those networks → draft, confirm with the user → `validate_post` if unsure → `create_post` → report each target's link or error.
 
-**Schedule a campaign:** `list_profiles` → `upload_media` for any file that might expire → `create_post` with `scheduled_at` (one call per send time) → list what is scheduled with `list_posts` `status: ["scheduled"]`.
+**Schedule a campaign:** `list_profiles` → make sure every media URL is public and lasting → `create_post` with `scheduled_at` (one call per send time) → list what is scheduled with `list_posts` `status: ["scheduled"]`.
 
 **What failed?** `list_posts` with `status: ["failed", "partially_published"]` → `get_post` → explain each failed target → offer `retry_post` (or a reconnect link for `reauthentication_required`).
 
